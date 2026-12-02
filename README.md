@@ -66,3 +66,11 @@ esptool --port <PORT> --baud 921600 write-flash 0x0 merged-binary.bin
 
 ## 许可与声明
 固件基于开源项目 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)（MIT）构建，仅供个人学习/自用；服务器端 AEC 效果依赖官方/自建服务端支持与硬件声学条件。
+
+## 构建（可复现）
+本仓库 `build/` 目录含**可复现构建套件**（源码 tag、`dependencies.lock` 依赖锁、板级 config、`sdkconfig` 参考、Docker 一键脚本）：
+```bash
+cd build && ./build.sh bread-compact-wifi        # 128x32
+cd build && ./build.sh bread-compact-wifi-128x64 # 128x64
+```
+详见 [build/README.md](build/README.md)。
